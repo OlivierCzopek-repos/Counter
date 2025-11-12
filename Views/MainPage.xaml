@@ -1,0 +1,51 @@
+<ContentPage
+    x:Class = "counterOC.MainPage"
+    xmlns = "http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x = "http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:conv = "clr-namespace:counterOC.Converters"
+    Title = "Counter App OC"
+    BackgroundColor="Black">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <conv:HexToColorConverter x:Key="HexToColor" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Padding= "20">
+
+        <Button
+            Text = "Add counter"
+            Clicked = "OnAddCounterClicked"
+            Margin = "0,0,0,20"
+            BackgroundColor = "Black"
+            BorderColor="Red"
+            TextColor = "AntiqueWhite"
+            BorderWidth="2"
+            CornerRadius="10"
+        />
+
+        <CollectionView ItemsSource="{Binding Counters}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="10" Spacing="10" BackgroundColor="{Binding ColorHex, Converter={StaticResource HexToColor}}">
+                        <Label Text="{Binding Name}" FontSize="18" HorizontalOptions="Center" />
+                        <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                            <Button Text="-" WidthRequest="50" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DecrementCommand}" CommandParameter="{Binding .}" />
+                            <Label Text="{Binding Value}" FontSize="24" HorizontalOptions="Center" />
+                            <Button Text="+" WidthRequest="50" Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IncrementCommand}" CommandParameter="{Binding .}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+    </VerticalStackLayout>
+</ContentPage>
+    
+    
+    
+
